@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraTracker — Premium Productivity Sanctuary</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background glow effects -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-area">
+          <span class="logo-icon">⚡</span>
+          <h1 id="app-title">AuraTracker</h1>
+        </div>
+        <p class="tagline" id="motivational-quote">"Your habits shape your future. Master them day by day."</p>
+      </div>
+
+      <!-- Quick Metrics Dashboard -->
+      <div class="metrics-grid">
+        <div class="metric-card glass">
+          <div class="metric-info">
+            <span class="metric-label">Daily Progress</span>
+            <span class="metric-value" id="daily-progress-txt">0%</span>
+          </div>
+          <div class="progress-ring-container">
+            <svg class="progress-ring" width="56" height="56">
+              <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="5" fill="transparent" r="23" cx="28" cy="28"/>
+              <circle class="progress-ring-bar" id="daily-progress-ring" stroke="url(#gradient-primary)" stroke-width="5" stroke-linecap="round" fill="transparent" r="23" cx="28" cy="28"/>
+              <defs>
+                <linearGradient id="gradient-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#ec4899" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="metric-card glass">
+          <div class="metric-info">
+            <span class="metric-label">Active Habits</span>
+            <span class="metric-value" id="active-habits-count">0</span>
+          </div>
+          <div class="metric-icon bg-blue">🔥</div>
+        </div>
+
+        <div class="metric-card glass">
+          <div class="metric-info">
+            <span class="metric-label">Best Streak</span>
+            <span class="metric-value" id="best-streak-count">0 days</span>
+          </div>
+          <div class="metric-icon bg-emerald">🏆</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Upgraded 5-Tab Navigation -->
+    <div class="tab-navigation glass">
+      <button class="tab-btn active" data-tab="habits">
+        <span class="tab-icon">📋</span> Habits & Logs
+      </button>
+      <button class="tab-btn" data-tab="rpg">
+        <span class="tab-icon">👾</span> Aura Pet & Room
+      </button>
+      <button class="tab-btn" data-tab="goals">
+        <span class="tab-icon">🎯</span> SMART Goals
+      </button>
+      <button class="tab-btn" data-tab="reflection">
+        <span class="tab-icon">📖</span> Self-Reflection
+      </button>
+      <button class="tab-btn" data-tab="shop">
+        <span class="tab-icon">🛒</span> Cosmic Shop
+      </button>
+    </div>
+
+    <!-- 1. HABITS WORKSPACE -->
+    <main class="app-workspace tab-content active" id="habits-workspace">
+      <!-- Left side: Habit board and controls -->
+      <section class="habit-section">
+        <div class="control-bar glass">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="health">Health</button>
+            <button class="filter-btn" data-filter="mind">Mind</button>
+            <button class="filter-btn" data-filter="work">Work</button>
+            <button class="filter-btn" data-filter="finance">Finance</button>
+            <button class="filter-btn" data-filter="creative">Creative</button>
+          </div>
+
+          <button id="add-habit-trigger" class="btn btn-primary">
+            <span class="btn-icon">+</span> Add Habit
+          </button>
+        </div>
+
+        <!-- Habits List Grid -->
+        <div class="habits-grid" id="habits-container">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">🌱</div>
+            <h3>No habits here yet</h3>
+            <p>Ready to build a better routine? Click "Add Habit" to kickstart your journey.</p>
+            <button class="btn btn-secondary" id="empty-state-add-btn">Create Your First Habit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Visual Analytics & Preference Card -->
+      <aside class="analytics-sidebar">
+        <!-- Calendar Consistency Card -->
+        <div class="analytics-card glass">
+          <div class="card-header">
+            <h3>Consistency Calendar</h3>
+            <div class="calendar-nav">
+              <button id="prev-month-btn" class="nav-arrow">←</button>
+              <h4 id="calendar-month-year">May 2026</h4>
+              <button id="next-month-btn" class="nav-arrow">→</button>
+            </div>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="calendar-grid" id="calendar-grid-container">
+            <!-- Calendar days populated by JS -->
+          </div>
+        </div>
+
+        <!-- 30-Day Contribution Grid (GitHub style) -->
+        <div class="analytics-card glass">
+          <div class="card-header">
+            <h3>Completion Density (Last 30 Days)</h3>
+          </div>
+          <div class="contribution-wrapper">
+            <div class="contribution-grid" id="contribution-grid-container">
+              <!-- Grid elements populated by JS -->
+            </div>
+            <div class="contribution-legend">
+              <span>Less</span>
+              <div class="legend-box level-0"></div>
+              <div class="legend-box level-1"></div>
+              <div class="legend-box level-2"></div>
+              <div class="legend-box level-3"></div>
+              <div class="legend-box level-4"></div>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences panel -->
+        <div class="settings-card glass">
+          <h3>Preferences</h3>
+          <div class="settings-row">
+            <label for="sound-toggle">Synthesized Chimes</label>
+            <label class="switch">
+              <input type="checkbox" id="sound-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <label for="particle-toggle">Haptic Particle Effects</label>
+            <label class="switch">
+              <input type="checkbox" id="particle-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="settings-row" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px;">
+            <button id="reset-data-btn" class="btn btn-secondary" style="width: 100%; border-color: rgba(239, 68, 68, 0.25); color: #ef4444; background: rgba(239, 68, 68, 0.05); transition: all 0.3s ease;">Reset All Data</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 2. RPG SANCTUARY & ROOM WORKSPACE -->
+    <main class="app-workspace tab-content" id="rpg-workspace">
+      <!-- Left side: Room Customizer and Mascot stats -->
+      <section class="sanctuary-section">
+        <!-- Sanctuary Base Room Visualizer Card -->
+        <div class="mascot-card glass">
+          <div class="mascot-header">
+            <div class="buddy-name-area">
+              <span class="buddy-emoji">👾</span>
+              <h2 id="buddy-name">Aura Slime</h2>
+              <span id="rename-buddy-trigger" class="edit-icon-btn" title="Rename Mascot">✏️</span>
+            </div>
+            <div class="gold-indicator">
+              <span class="gold-coin">🪙</span>
+              <span id="gold-balance">0</span> <span class="gold-lbl">Gold</span>
+            </div>
+          </div>
+
+          <!-- Base Room Viewport -->
+          <div class="room-display-container">
+            <div class="aura-room-viewport" id="aura-room-viewport">
+              <!-- Inline SVGs of Placed items and Slime Mascot are generated here -->
+              <div class="mascot-viewport" id="mascot-viewport"></div>
+            </div>
+          </div>
+
+          <!-- Level Progress indicators -->
+          <div class="mascot-stats-container">
+            <div class="stats-header">
+              <span class="buddy-level-tag">Level <span id="buddy-level">1</span> <span class="evolution-stage" id="evolution-stage">(Tiny Slime)</span></span>
+              <span class="buddy-xp-tag"><span id="buddy-xp">0</span> / <span id="buddy-next-xp">100</span> XP</span>
+            </div>
+            <div class="xp-bar-container">
+              <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Backpack Inventory with tab selectors -->
+      <aside class="rpg-sidebar">
+        <div class="inventory-card glass">
+          <div class="inventory-tab-bar">
+            <button class="inventory-tab-btn active" data-inv-tab="apparel">🎒 Mascot Apparel</button>
+            <button class="inventory-tab-btn" data-inv-tab="furniture">🏡 Room Decor</button>
+          </div>
+          
+          <div class="inventory-tab-content active" id="inv-tab-apparel">
+            <div class="inventory-grid" id="apparel-inventory-container">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          
+          <div class="inventory-tab-content" id="inv-tab-furniture">
+            <div class="inventory-grid" id="furniture-inventory-container">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 3. SMART GOALS WORKSPACE -->
+    <main class="app-workspace tab-content" id="goals-workspace">
+      <!-- Left side: Goal Cards Board -->
+      <section class="habit-section">
+        <div class="control-bar glass">
+          <h2 class="workspace-heading">My Strategic Goals</h2>
+          <button id="add-goal-trigger" class="btn btn-primary">
+            <span class="btn-icon">+</span> Create Goal
+          </button>
+        </div>
+
+        <div class="goals-grid" id="goals-container">
+          <!-- Populated by JS -->
+          <div class="empty-state" id="goals-empty-state">
+            <div class="empty-icon">🎯</div>
+            <h3>No strategic goals set yet</h3>
+            <p>Connect your daily actions to long-term accomplishments! Create your first SMART Goal today.</p>
+            <button class="btn btn-secondary" id="goals-empty-add-btn">Add Your First Goal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Goals Analytics sidebar -->
+      <aside class="analytics-sidebar">
+        <!-- Goal breakdown stats card -->
+        <div class="analytics-card glass">
+          <h3>Goals Insights</h3>
+          <div class="goal-stats-breakdown" id="goal-stats-breakdown-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 4. SELF-REFLECTION & MOOD JOURNAL WORKSPACE -->
+    <main class="app-workspace tab-content" id="reflection-workspace">
+      <!-- Left side: Daily journal inputs -->
+      <section class="habit-section">
+        <div class="journal-card glass">
+          <div class="card-header">
+            <h3>Daily Self-Reflection Journal</h3>
+            <h4 id="journal-active-date">Today</h4>
+          </div>
+
+          <!-- Mood / Energy selector -->
+          <div class="mood-selector-container">
+            <label>How is your energy & mood today?</label>
+            <div class="mood-options-grid">
+              <button class="mood-btn" data-mood="tired">
+                <span class="mood-emoji">😴</span>
+                <span class="mood-label">Tired</span>
+              </button>
+              <button class="mood-btn" data-mood="normal">
+                <span class="mood-emoji">😐</span>
+                <span class="mood-label">Normal</span>
+              </button>
+              <button class="mood-btn" data-mood="energetic">
+                <span class="mood-emoji">⚡</span>
+                <span class="mood-label">Energetic</span>
+              </button>
+              <button class="mood-btn" data-mood="sad">
+                <span class="mood-emoji">😔</span>
+                <span class="mood-label">Sad</span>
+              </button>
+              <button class="mood-btn" data-mood="motivated">
+                <span class="mood-emoji">🔥</span>
+                <span class="mood-label">Motivated</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reflection forms prompts -->
+          <form id="journal-form">
+            <div class="form-group">
+              <label for="journal-went-well">1. What went well today? (Successes & Wins)</label>
+              <textarea id="journal-went-well" rows="2" placeholder="e.g. Completed my workout and felt energetic afterward, resolved a bug in coding..."></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="journal-blockers">2. What blocked or slowed you down? (Obstacles)</label>
+              <textarea id="journal-blockers" rows="2" placeholder="e.g. Scrolled on social media for an hour after lunch..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="journal-tomorrow">3. What is your target focus for tomorrow?</label>
+              <textarea id="journal-tomorrow" rows="2" placeholder="e.g. Finish the logic mapping for the database early in the morning..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Save Daily Reflection</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right side: Reflection Analytics and Logs Timeline -->
+      <aside class="analytics-sidebar">
+        <!-- Self-Awareness correlations panel -->
+        <div class="analytics-card glass">
+          <h3>Self-Awareness System</h3>
+          <div class="insight-box" id="mindfulness-insight-box">
+            <p class="insight-loading">Checking habit logs... Complete habits to calculate self-awareness correlations.</p>
+          </div>
+        </div>
+
+        <!-- Daily Logs History list -->
+        <div class="analytics-card glass">
+          <h3>Reflection Timeline</h3>
+          <div class="journal-timeline-list" id="journal-timeline-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 5. COSMIC SHOP WORKSPACE -->
+    <main class="app-workspace tab-content" id="shop-workspace">
+      <!-- Left side: Mascot Apparel items -->
+      <section class="habit-section">
+        <div class="shop-card glass">
+          <div class="card-header">
+            <h3>Apparel Boutique</h3>
+            <span class="shop-item-count">Mascot Costumes & Gear</span>
+          </div>
+          <div class="shop-items-grid" id="apparel-shop-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Sanctuary Furniture Decor items -->
+      <aside class="rpg-sidebar">
+        <div class="shop-card glass">
+          <div class="card-header">
+            <h3>Sanctuary Showroom</h3>
+            <span class="shop-item-count">Furniture & Wallpaper</span>
+          </div>
+          <div class="shop-items-grid" id="furniture-shop-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal for Creating/Editing Habit -->
+  <div class="modal-overlay" id="habit-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h2 id="modal-title">Create New Habit</h2>
+        <button class="close-modal" id="close-modal-btn">&times;</button>
+      </div>
+      <form id="habit-form">
+        <input type="hidden" id="edit-habit-id">
+        
+        <div class="form-group">
+          <label for="habit-name">Habit Name</label>
+          <input type="text" id="habit-name" required placeholder="e.g. Morning Meditation, Read 10 Pages">
+        </div>
+
+        <div class="form-group">
+          <label for="habit-desc">Description (Optional)</label>
+          <textarea id="habit-desc" rows="2" placeholder="e.g. Focus on deep breathing for 10 minutes at sunrise."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habit-category">Category</label>
+            <select id="habit-category" required>
+              <option value="health">Health & Body</option>
+              <option value="mind">Mind & Soul</option>
+              <option value="work">Work & Focus</option>
+              <option value="finance">Finance</option>
+              <option value="creative">Creative & Hobbies</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="habit-priority">Priority</label>
+            <select id="habit-priority" required>
+              <option value="low">Low Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Custom Frequency Selection -->
+        <div class="form-group">
+          <label>Frequency</label>
+          <div class="frequency-options">
+            <label class="freq-radio">
+              <input type="radio" name="habit-freq" value="everyday" checked>
+              <span class="radio-card">Every Day</span>
+            </label>
+            <label class="freq-radio">
+              <input type="radio" name="habit-freq" value="specific">
+              <span class="radio-card">Specific Days</span>
+            </label>
+          </div>
+          
+          <!-- Specific Days Selector (hidden by default) -->
+          <div class="specific-days-grid" id="specific-days-selector">
+            <label class="day-checkbox">
+              <input type="checkbox" value="0" name="freq-days">
+              <span>S</span>
+            </label>
+            <label class="day-checkbox">
+              <input type="checkbox" value="1" name="freq-days" checked>
+              <span>M</span>
+            </label>
+            <label class="day-checkbox">
+              <input type="checkbox" value="2" name="freq-days" checked>
+              <span>T</span>
+            </label>
+            <label class="day-checkbox">
+              <input type="checkbox" value="3" name="freq-days" checked>
+              <span>W</span>
+            </label>
+            <label class="day-checkbox">
+              <input type="checkbox" value="4" name="freq-days" checked>
+              <span>T</span>
+            </label>
+            <label class="day-checkbox">
+              <input type="checkbox" value="5" name="freq-days" checked>
+              <span>F</span>
+            </label>
+            <label class="day-checkbox">
+              <input type="checkbox" value="6" name="freq-days">
+              <span>S</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-habit-btn">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Creating SMART Goal -->
+  <div class="modal-overlay" id="goal-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <h2 id="goal-modal-title">Create SMART Goal</h2>
+        <button class="close-modal" id="close-goal-modal-btn">&times;</button>
+      </div>
+      <form id="goal-form">
+        <input type="hidden" id="edit-goal-id">
+
+        <div class="form-group">
+          <label for="goal-name">Goal Objective</label>
+          <input type="text" id="goal-name" required placeholder="e.g. Lose 10kg, Save 10 Million IDR, Fluent in French">
+        </div>
+
+        <div class="form-group">
+          <label for="goal-desc">Goal Description & Purpose</label>
+          <textarea id="goal-desc" rows="2" placeholder="e.g. Building robust stamina, securing financial freedom, preparing for Paris trip..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="goal-category">Category</label>
+            <select id="goal-category" required>
+              <option value="health">Health & Body</option>
+              <option value="mind">Mind & Soul</option>
+              <option value="work">Work & Focus</option>
+              <option value="finance">Finance</option>
+              <option value="creative">Creative & Hobbies</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goal-target-date">Target Accomplish Date</label>
+            <input type="date" id="goal-target-date" required>
+          </div>
+        </div>
+
+        <!-- Custom Milestones Creator -->
+        <div class="form-group">
+          <label>Target Milestones (SMART checklist)</label>
+          <div class="milestones-builder-list" id="milestones-builder-container">
+            <div class="milestone-builder-row">
+              <input type="text" class="milestone-build-input" placeholder="e.g. Hit first 2kg lost" required>
+              <button type="button" class="btn-remove-milestone" onclick="removeMilestoneRow(this)">&times;</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-add-milestone-row" style="margin-top: 8px; padding: 6px 12px; font-size: 0.8rem;">+ Add Milestone</button>
+        </div>
+
+        <!-- Habits Linking Checklist -->
+        <div class="form-group">
+          <label>Link Daily Habits to this Goal</label>
+          <div class="habits-linking-grid" id="habits-linking-container">
+            <!-- Populated by JS dynamically based on active habits -->
+            <p style="font-size: 0.8rem; color: var(--text-muted);">No habits created yet. Build some habits first so you can link them here!</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-goal-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-goal-btn">Save Strategic Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Audio Synthesis Container (Hidden) -->
+  <div id="audio-container"></div>
+
+  <!-- JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
